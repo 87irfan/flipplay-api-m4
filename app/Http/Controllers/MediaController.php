@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreMediaRequest;
+use App\Http\Requests\UpdateMediaRequest;
 use App\Http\Resources\MediaResource;
 use App\Models\Media;
 use Illuminate\Http\Request;
@@ -36,20 +37,14 @@ class MediaController extends Controller
 
     public function show(Media $media)
     {
+        $media->load('users');
+
         return new MediaResource($media);
     }
 
-    public function update(Request $request, Media $media)
+    public function update(UpdateMediaRequest $request, Media $media)
     {
-        $validated = $request->validate([
-            'title'    => 'sometimes|required|string|max:255',
-            'genre'    => 'sometimes|required|string|max:255',
-            'score'    => 'sometimes|required|numeric|min:0|max:10',
-            'episodes' => 'nullable|integer|min:1',
-            'chapters' => 'nullable|integer|min:1',
-        ]);
-
-        $media->update($validated);
+        $media->update($request->validated());
 
         return response()->json([
             'message' => 'Data media berhasil diperbarui.',

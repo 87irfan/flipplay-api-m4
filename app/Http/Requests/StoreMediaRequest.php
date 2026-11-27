@@ -14,7 +14,7 @@ class StoreMediaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title'    => 'required|string|max:255',
+            'title'    => 'required|string|max:255|unique:media,title',
             'genre'    => 'required|string|max:255',
             'score'    => 'required|numeric|min:0|max:10',
             'type'     => 'required|in:anime,manga',
@@ -26,6 +26,8 @@ class StoreMediaRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'title.required'       => 'Judul media wajib diisi.',
+            'title.unique'         => 'Judul media sudah terdaftar di katalog FlipPlay.',
             'type.in'              => 'Tipe media harus bernilai anime atau manga.',
             'episodes.required_if' => 'Jumlah episode wajib diisi jika tipe media adalah anime.',
             'chapters.required_if' => 'Jumlah chapter wajib diisi jika tipe media adalah manga.',
