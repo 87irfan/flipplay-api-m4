@@ -13,14 +13,20 @@ class Media extends Model
 
     protected $fillable = [
         'title',
-        'duration',
+        'genre',
+        'score',
         'type',
-        'artist',
-        'director',
-        'play_count',
+        'episodes',
+        'chapters',
     ];
 
-    public function favoritedBy()
+    protected $casts = [
+        'score'    => 'float',
+        'episodes' => 'integer',
+        'chapters' => 'integer',
+    ];
+
+    public function watchlistedBy()
     {
         return $this->belongsToMany(User::class, 'media_user')->withTimestamps();
     }

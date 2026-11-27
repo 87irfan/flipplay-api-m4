@@ -15,19 +15,20 @@ class StoreMediaRequest extends FormRequest
     {
         return [
             'title'    => 'required|string|max:255',
-            'duration' => 'required|integer|min:1',
-            'type'     => 'required|in:lagu,film',
-            'artist'   => 'required_if:type,lagu|nullable|string|max:255',
-            'director' => 'required_if:type,film|nullable|string|max:255',
+            'genre'    => 'required|string|max:255',
+            'score'    => 'required|numeric|min:0|max:10',
+            'type'     => 'required|in:anime,manga',
+            'episodes' => 'required_if:type,anime|nullable|integer|min:1',
+            'chapters' => 'required_if:type,manga|nullable|integer|min:1',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'type.in'              => 'Tipe media harus bernilai lagu atau film.',
-            'artist.required_if'   => 'Nama artist wajib diisi jika tipe media adalah lagu.',
-            'director.required_if' => 'Nama sutradara (director) wajib diisi jika tipe media adalah film.',
+            'type.in'              => 'Tipe media harus bernilai anime atau manga.',
+            'episodes.required_if' => 'Jumlah episode wajib diisi jika tipe media adalah anime.',
+            'chapters.required_if' => 'Jumlah chapter wajib diisi jika tipe media adalah manga.',
         ];
     }
 }

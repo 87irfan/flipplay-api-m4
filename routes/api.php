@@ -4,14 +4,11 @@ use App\Http\Controllers\MediaController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Endpoint Katalog Media (CRUD + Play)
 Route::apiResource('media', MediaController::class)->parameters([
     'media' => 'media'
 ]);
-Route::post('/media/{media}/play', [MediaController::class, 'play']);
 
-// Endpoint User & Manajemen Favorit
 Route::get('/users', [UserController::class, 'index']);
-Route::get('/users/{user}/favorites', [UserController::class, 'favorites']);
-Route::post('/users/{user}/favorites', [UserController::class, 'addFavorite']);
-Route::delete('/users/{user}/favorites/{media}', [UserController::class, 'removeFavorite']);
+Route::get('/users/{user}/watchlist', [UserController::class, 'watchlist']);
+Route::post('/users/{user}/watchlist', [UserController::class, 'addWatchlist']);
+Route::delete('/users/{user}/watchlist/{media}', [UserController::class, 'removeWatchlist']);

@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 
 class MediaController extends Controller
 {
-    // GET /api/media?type=lagu atau ?search=judul
     public function index(Request $request)
     {
         $query = Media::query();
@@ -22,10 +21,9 @@ class MediaController extends Controller
             $query->where('title', 'like', '%' . $request->search . '%');
         }
 
-        return MediaResource::collection($query->latest()->get());
+        return MediaResource::collection($query->get());
     }
 
-    // POST /api/media
     public function store(StoreMediaRequest $request)
     {
         $media = Media::create($request->validated());
@@ -36,20 +34,19 @@ class MediaController extends Controller
         ], 201);
     }
 
-    // GET /api/media/{id}
     public function show(Media $media)
     {
         return new MediaResource($media);
     }
 
-    // PUT/PATCH /api/media/{id}
     public function update(Request $request, Media $media)
     {
         $validated = $request->validate([
             'title'    => 'sometimes|required|string|max:255',
-            'duration' => 'sometimes|required|integer|min:1',
-            'artist'   => 'nullable|string|max:255',
-            'director' => 'nullable|string|max:255',
+            'genre'    => 'sometimes|required|string|max:255',
+            'score'    => 'sometimes|required|numeric|min:0|max:10',
+            'episodes' => 'nullable|integer|min:1',
+            'chapters' => 'nullable|integer|min:1',
         ]);
 
         $media->update($validated);
@@ -60,24 +57,12 @@ class MediaController extends Controller
         ]);
     }
 
-    // DELETE /api/media/{id}
     public function destroy(Media $media)
     {
         $media->delete();
 
         return response()->json([
             'message' => 'Media berhasil dihapus dari katalog.',
-        ]);
-    }
-
-    // POST /api/media/{id}/play (Simulasi memutar media & menambah play_count)
-    public function play(Media $media)
-    {
-        $media->increment('play_count');
-
-        return response()->json([
-            'message' => 'Media sedang diputar.',
-            'data'    => new MediaResource($media->fresh()),
         ]);
     }
 }

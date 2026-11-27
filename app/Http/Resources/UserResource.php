@@ -13,8 +13,8 @@ class UserResource extends JsonResource
             'id'              => $this->id,
             'name'            => $this->name,
             'email'           => $this->email,
-            'total_favorites' => $this->favorites()->count(),
-            'favorites'       => MediaResource::collection($this->whenLoaded('favorites')),
+            'total_watchlist' => $this->watchlist()->count(),
+            'watchlist'       => MediaResource::collection($this->whenLoaded('watchlist')),
         ];
     }
 }

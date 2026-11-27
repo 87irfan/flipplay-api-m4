@@ -11,47 +11,36 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $user1 = User::create([
+        $user = User::create([
             'name'     => 'Irfan',
             'email'    => 'irfan@flipplay.test',
             'password' => Hash::make('password123'),
         ]);
 
-        $user2 = User::create([
-            'name'     => 'Budi Santoso',
-            'email'    => 'budi@flipplay.test',
-            'password' => Hash::make('password123'),
+        $anime1 = Media::create([
+            'title'    => 'One Piece',
+            'genre'    => 'Action, Adventure',
+            'score'    => 8.72,
+            'type'     => 'anime',
+            'episodes' => 1120,
         ]);
 
-        $lagu1 = Media::create([
-            'title'    => 'Hati-Hati di Jalan',
-            'duration' => 242,
-            'type'     => 'lagu',
-            'artist'   => 'Tulus',
+        $anime2 = Media::create([
+            'title'    => 'Sousou no Frieren',
+            'genre'    => 'Fantasy, Adventure',
+            'score'    => 9.32,
+            'type'     => 'anime',
+            'episodes' => 28,
         ]);
 
-        $lagu2 = Media::create([
-            'title'    => 'Sial',
-            'duration' => 243,
-            'type'     => 'lagu',
-            'artist'   => 'Mahalini',
+        $manga1 = Media::create([
+            'title'    => 'Solo Leveling',
+            'genre'    => 'Action, Fantasy',
+            'score'    => 8.68,
+            'type'     => 'manga',
+            'chapters' => 200,
         ]);
 
-        $film1 = Media::create([
-            'title'    => 'Inception',
-            'duration' => 8880,
-            'type'     => 'film',
-            'director' => 'Christopher Nolan',
-        ]);
-
-        $film2 = Media::create([
-            'title'    => 'Interstellar',
-            'duration' => 10140,
-            'type'     => 'film',
-            'director' => 'Christopher Nolan',
-        ]);
-
-        // Set favorit awal untuk User 1 (Irfan)
-        $user1->favorites()->attach([$lagu1->id, $film1->id]);
+        $user->watchlist()->attach([$anime1->id, $manga1->id]);
     }
 }
